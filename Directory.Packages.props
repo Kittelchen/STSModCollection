@@ -1,0 +1,12 @@
+<Project>
+	<PropertyGroup>
+	  <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	  <Sts2DataDir>G:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</Sts2DataDir>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Uses the latest default ABI baseline from the table above. -->
+		<!-- Without Central Package Management, add Version="..." for the release you want. -->
+		<PackageVersion Include="STS2.RitsuLib" Version="0.6.28" />
+	</ItemGroup>
+</Project>
