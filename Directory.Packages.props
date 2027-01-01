@@ -2,6 +2,7 @@
 	<PropertyGroup>
 	  <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 	  <Sts2DataDir>G:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</Sts2DataDir>
+	  <Sts2ModDir>G:\SteamLibrary\steamapps\common\Slay the Spire 2\Mods</Sts2ModDir>
 	</PropertyGroup>
 
 	<ItemGroup>

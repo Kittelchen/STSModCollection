@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-	  <AssemblyName>MyMod</AssemblyName>
+	  <AssemblyName>MySpireMod</AssemblyName>
 	  <RootNamespace>MySpireMod</RootNamespace>
 	<Nullable>enable</Nullable>
 	<ImplicitUsings>enable</ImplicitUsings>
@@ -16,4 +16,12 @@
 		<Reference Include="sts2" HintPath="$(Sts2DataDir)\sts2.dll" Private="False" />
 		<Reference Include="0Harmony" HintPath="$(Sts2DataDir)\0Harmony.dll" Private="False" />
 	</ItemGroup>
+	<ItemGroup>
+		<None Update="MySpireMod.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+	  <Exec Command="xcopy /y /d &quot;$(TargetDir)*.dll&quot; &quot;$(Sts2ModDir)\$(AssemblyName)\&quot;&#xD;&#xA;xcopy /y /d &quot;$(TargetDir)\MySpireMod.json&quot; &quot;$(Sts2ModDir)\$(AssemblyName)\&quot;" />
+	</Target>
 </Project>

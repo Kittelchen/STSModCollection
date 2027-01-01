@@ -1,0 +1,13 @@
+﻿{
+  "id": "MySpireMod",
+  "name": "My Spire Mod",
+  "author": "YourName",
+  "version": "0.1.2",
+  "description": "A Slay the Spire 2 mod built with RitsuLib.",
+  "has_dll": true,
+  "has_pck": false,
+  "affects_gameplay": true,
+  "dependencies": [
+    { "id": "STS2-RitsuLib" }
+  ]
+}

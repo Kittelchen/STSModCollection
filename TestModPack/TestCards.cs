@@ -21,8 +21,8 @@ public sealed class MyCardPool : TypeListCardPoolModel
 }
 
 [RegisterCard(typeof(MyCardPool))]
-public sealed class MeasuredStrike()
-    : ModCardTemplate(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class MeasuredMeteorStrike()
+    : ModCardTemplate(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, true)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(7m, ValueProp.Move)];

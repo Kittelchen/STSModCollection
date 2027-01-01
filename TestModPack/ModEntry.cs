@@ -1,5 +1,6 @@
 ﻿using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
+using MySpireMod.Cards;
 using STS2RitsuLib;
 using STS2RitsuLib.Interop;
 using STS2RitsuLib.Patching.Core;
@@ -11,7 +12,7 @@ namespace MySpireMod;
 [ModInitializer(nameof(Initialize))]
 public static class ModEntry
 {
-    public const string ModId = "MyMod";
+    public const string ModId = "MySpireMod";
 
     public static Logger Logger { get; private set; } = null!;
 
@@ -27,8 +28,9 @@ public static class ModEntry
         // Call only when your mod contains C# scripts attached to .tscn scenes:
         // RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 
-        /*var patcher = RitsuLibFramework.CreatePatcher(ModId, "main");
-        patcher.RegisterPatches<MyModPatches>();
-        RitsuLibFramework.ApplyRequiredPatcher(patcher, () => IsDisabled = true);*/
+        RitsuLibFramework.CreateContentPack(ModId)
+        .SharedCardPool<MyCardPool>()
+        .Card<MyCardPool, MeasuredMeteorStrike>()
+        .Apply();
     }
 }
